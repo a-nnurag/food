@@ -1,4 +1,4 @@
-var BACKEND = window.location.protocol + '//' + window.location.hostname + ':8080';
+var BACKEND = '';
 
 let mealPlan = [];
 let dayIndex = 0;

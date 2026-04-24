@@ -1,10 +1,14 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+// Serve the frontend static files automatically
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 const PORT = process.env.PORT || 8080;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;

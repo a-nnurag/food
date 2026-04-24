@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartMeal AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="page-landing">
+    <div class="hero-box">
+        <p class="badge">🤖 AI-Powered Nutrition</p>
+        <h1>SmartMeal <span>AI</span></h1>
+        <p class="tagline">Personalized 7-day meal plans built around your body, goals, and local food.</p>
+        <button id="btn-start" class="btn-green">Get My Meal Plan →</button>
+    </div>
+</div>
+
+<!-- APP -->
+<div id="page-app">
+    <header>
+        <span class="logo">⚡ SmartMeal <span>AI</span></span>
+        <button id="btn-back" class="btn-ghost">← Back</button>
+    </header>
+
+    <main>
+        <!-- LEFT: FORM -->
+        <section class="card" id="form-card">
+            <h2>Your Profile</h2>
+            <p class="sub">Fill in your details to get started</p>
+
+            <form id="meal-form">
+                <div class="row2">
+                    <div class="field">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="70" required min="30" max="300">
+                    </div>
+                    <div class="field">
+                        <label>Height (cm)</label>
+                        <input type="number" id="height" placeholder="175" required min="100" max="250">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Goal</label>
+                    <select id="goal">
+                        <option value="lose">🔻 Lose Weight</option>
+                        <option value="maintain" selected>⚖️ Maintain Weight</option>
+                        <option value="gain">🔺 Gain Weight</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Location</label>
+                    <input type="text" id="location" placeholder="e.g. Mumbai, India" required>
+                </div>
+
+                <div class="field">
+                    <label>Food Source</label>
+                    <select id="foodType">
+                        <option value="mess">🏫 Mess (Student)</option>
+                        <option value="home">🏠 Home (Cooked)</option>
+                        <option value="outside">🍴 Restaurant / Outside</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-green full" id="gen-btn">✨ Generate My Plan</button>
+            </form>
+        </section>
+
+        <!-- RIGHT: CHAT + PLAN -->
+        <div class="right-col">
+
+            <!-- CHAT -->
+            <section class="card" id="chat-card">
+                <div class="chat-top">
+                    <div class="ai-dot">AI</div>
+                    <div>
+                        <strong>Nutrition Assistant</strong>
+                        <span class="online">● Online</span>
+                    </div>
+                </div>
+                <div id="chat-msgs">
+                    <div class="msg ai"><div class="bubble">👋 Hey! Fill in your profile and I'll create your personalised 7-day meal plan.</div></div>
+                </div>
+            </section>
+
+            <!-- MEAL PLAN -->
+            <section class="card" id="plan-card" style="display:none">
+                <div class="plan-nav">
+                    <button class="nav-btn" id="btn-prev">‹</button>
+                    <div>
+                        <h2 id="day-title">Day 1</h2>
+                        <span id="day-count" class="sub">1 / 7</span>
+                    </div>
+                    <button class="nav-btn" id="btn-next">›</button>
+                </div>
+
+                <div id="dots-row"></div>
+                <div id="meal-cards"></div>
+                <div id="day-summary"></div>
+
+                <div class="prog-block">
+                    <div class="prog-top">
+                        <span id="prog-text">0 / 3 meals done</span>
+                        <span id="prog-pct" class="green-txt">0%</span>
+                    </div>
+                    <div class="prog-track"><div id="prog-bar"></div></div>
+                </div>
+
+                <button class="btn-ghost full mt" id="btn-regen">🔄 Regenerate Plan</button>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
